@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Hitung Umur</title>
+</head>
+<body>
+  <form id="form">
+    <label for="dob">Tanggal Lahir:</label>
+    <input type="date" id="dob" name="dob" required>
+    <button type="submit">Hitung Umur</button>
+  </form>
+
+  <p id="hasil"></p>
+
+  <script>
+    document.getElementById("form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Ambil input tanggal lahir
+      const dob = new Date(document.getElementById("dob").value);
+
+      // Ambil tanggal saat ini
+      const today = new Date();
+
+      // Hitung umur
+      let umur = today.getFullYear() - dob.getFullYear();
+
+      // Cek bulan dan tanggal supaya akurat
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        umur--;
+      }
+
+      // Tampilkan
+      document.getElementById("hasil").textContent = `Umur kamu: ${umur} tahun`;
+    });
+  </script>
+</body>
+</html>

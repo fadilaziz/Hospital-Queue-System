@@ -43,7 +43,7 @@ include 'db.php';
 if ($conn) {
     echo "";
     //insert database 
-    $sql = "INSERT INTO `pasien`(`nama`, `nik`, `jenis_kelamin`, `alamat`, `tanggal_lahir`, `genderPhoto`) VALUES  ('".$data['nama_lengkap']."', '".$data['nik']."', '".$data['jenis_kelamin']."', '".$data['alamat']."', '".$data['tanggal_lahir']."', '".$data['photo']."')";
+    $sql = "INSERT INTO `pasien`(`nama`, `nik`, `jenis_kelamin`, `alamat`, `tanggal_lahir`, `genderPhoto`) VALUES  ('".$data['nama_lengkap']."', '".$data['nik']."', '".$data['jenis_kelamin']."','".$data['alamat']."', '".$data['tanggal_lahir']."', '".$data['photo']."')";
     if (mysqli_query($conn, $sql)) {
         echo "Data Berhasil Disimpan";
     } else {

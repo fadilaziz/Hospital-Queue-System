@@ -33,11 +33,11 @@
 .col-span-4 {
   grid-column: span 4 / span 4;
 }
+.float-right {
+  float: right;
+}
 .container {
   width: 100%;
-}
-.m-auto {
-  margin: auto;
 }
 .mx-auto {
   margin-inline: auto;
@@ -72,14 +72,14 @@
 .min-h-screen {
   min-height: 100vh;
 }
-.w-1\/2 {
-  width: calc(1/2 * 100%);
-}
 .w-auto {
   width: auto;
 }
 .w-full {
   width: 100%;
+}
+.min-w-screen {
+  min-width: 100vw;
 }
 .flex-1 {
   flex: 1;
@@ -199,15 +199,8 @@
   border-bottom-style: var(--tw-border-style);
   border-bottom-width: 1px;
 }
-.border-b-1 {
-  border-bottom-style: var(--tw-border-style);
-  border-bottom-width: 1px;
-}
 .border-transparent {
   border-color: transparent;
-}
-.bg-transparent {
-  background-color: transparent;
 }
 .fill-current {
   fill: currentcolor;
@@ -220,9 +213,6 @@
 }
 .text-left {
   text-align: left;
-}
-.text-start {
-  text-align: start;
 }
 .align-middle {
   vertical-align: middle;
@@ -282,6 +272,10 @@
 .duration-500 {
   --tw-duration: 500ms;
   transition-duration: 500ms;
+}
+.outline-none {
+  --tw-outline-style: none;
+  outline-style: none;
 }
 .hover\:underline {
   &:hover {

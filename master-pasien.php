@@ -313,61 +313,127 @@
             <!-- CTA -->
             <div class="flex items-center justify-between p-4 mb-8 text-sm font-semibold text-gray-500 bg-white rounded-lg shadow-md focus:outline-none focus:shadow-outline-purple dark:bg-gray-800" href="https://github.com/estevanmaito/windmill-dashboard">
               <div style="width:100%;" class="flex items-center">
-                <div style="justify-content: start;" class="flex flex-1 lg:mr-32">
-                  <button
-                    style="align-items: center; display: flex;"
-                    @click="openModal"
-                    class="px-4 py-2 mr-3 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-lg active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
-                  >
-                  Tambah <ion-icon style="width: 20px; height: 20px; margin-left: 10px;" name="add-outline"></ion-icon>
-                  </button>
-                  <div class="bg-purple-600 px-2 text-white flex items-center rounded-md mr-3">
-                    <span class="mr-1">10</span>
-                    <svg
-                      class="w-4 h-4"
-                      aria-hidden="true"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                    >
-                      <path
-                        fill-rule="evenodd"
-                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                        clip-rule="evenodd"
-                      ></path>
-                    </svg>
+                <div class="flex flex-1 w-full justify-between">
+                    <!--Search Bar-->
+                    <div
+                      class="relative w-full max-w-xl mr-6 focus-within:text-purple-500">
+                      <div class="absolute inset-y-0 flex items-center pl-2">
+                        <svg
+                          class="w-4 h-4"
+                          aria-hidden="true"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path
+                            fill-rule="evenodd"
+                            d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                            clip-rule="evenodd"
+                          ></path>
+                        </svg>
+                      </div>
+                      <input
+                        class="w-full pl-8 pr-2 py-2 text-sm text-gray-700 placeholder-gray-600 bg-gray-500 rounded-md dark:placeholder-gray-500 dark:focus:shadow-outline-gray dark:focus:placeholder-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:placeholder-gray-500 focus:bg-white focus:border-purple-300 focus:outline-none focus:shadow-outline-purple form-input"
+                        type="text"
+                        placeholder="Search for Pasien"
+                        aria-label="Search"
+                      />
+                    </div>
+                    <div class="flex items-center gap-2">
+                    <script>
+                      //Fungsi Tombol
+                      function tombol(a,b) {
+                        let tombol = document.getElementById(a);
+                        let dropdown = document.getElementById(b);
+                        tombol.addEventListener('click', function() {
+                          dropdown.classList.toggle('hidden');
+                          
+                        });
+                        document.addEventListener('click', function(event) {
+                          if (!tombol.contains(event.target)) {
+                            dropdown.classList.add('hidden');
+                          };
+                        });
+                      };
+                    </script>
+                  <!--Tombol Tambah -->
+                      <button
+                        id="tombolTambah"
+                        style="align-items: center; display: flex;"
+                        @click="openModal"
+                        class="px-4 py-2 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-lg active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
+                      >
+                      <ion-icon class="w-5 h-5 mr-2" name="add-outline"></ion-icon> Tambah
+                      </button>
+                      <!--Jumlah Data-->
+                      <div class="relative flex flex-col justify-center">
+                        <button id="tombolJumlahData" class="px-4 py-2 bg-purple-600 px-2 text-white flex items-center rounded-md hover:bg-purple-700">
+                          <span class="mr-1">10</span>
+                          <svg
+                            class="w-4 h-4"
+                            aria-hidden="true"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                              clip-rule="evenodd"
+                            ></path>
+                          </svg>
+                        </button>
+                        <div id="jumlahData" class="hidden flex flex-col absolute bg-purple-600 top-11 w-full h-auto h-24 rounded-md p-2 text-white w-auto">
+                          <button class="w-12 hover:bg-purple-700 rounded-md py-1">5</button>
+                          <button class="w-12 hover:bg-purple-700 rounded-md py-1">10</button>
+                          <button class="w-12 hover:bg-purple-700 rounded-md py-1">20</button>
+                        </div>
+                        <script>
+                          tombol('tombolJumlahData', 'jumlahData');
+                        </script>
+                      </div>
+                      
+                      <div class="relative flex flex-col">
+                        <!--Tombol Filter-->
+                        <button id="tombolFilter" class="px-4 py-2 flex items-center bg-purple-600 px-2 text-white rounded-md hover:bg-purple-700">
+                          <ion-icon class="w-5 h-5 mr-2" name="color-filter-outline"></ion-icon>
+                          <p>Filter</p>
+                        </button>
+                        <!--Dropdown Filter-->
+                        <div id="filterData" class="hidden absolute flex flex-col text-white bg-purple-600 p-3 rounded-md top-11 w-56">
+                            <span>
+                              <input type="checkbox" id="filter value="Laki-laki">
+                              <label for="filter value">Laki-laki</label>
+                            </span>
+                            <span class="flex gap-1">
+                              <input type="checkbox" id="filter value="Perempuan"> 
+                              <label for="filter value">Perempuan</label>
+                            </span>
+                            <span>
+                              <label for="filter value">Cari Berdasarkan Tanggal Lahir</label>
+                              <div>
+                                <input type="date" id="filter value">
+                                <span>Sampai</span>
+                                <input type="date" id="filter value">
+                              </div>
+                            </span>
+                            <button class="w-12 hover:bg-purple-700 rounded-md py-1">Reset</button>
+                            <button class="w-12 hover:bg-purple-700 rounded-md py-1">Filter</button>
+                        </div>
+                      </div>
+                      <script>
+                        tombol('tombolFilter', 'filterData');
+                      </script>
+                  <!--Tombol Export-->
+                    <button class="px-4 py-2 flex items-center bg-purple-600 px-2 text-white rounded-md hover:bg-purple-700">
+                    <ion-icon class="w-5 h-5 mr-2" name="download-outline"></ion-icon>
+                    <p>Export</p>
+                    </button>
                   </div>
-                  
-
-              <!--Search Bar-->
-              <div
-                class="relative w-full max-w-xl mr-6 focus-within:text-purple-500">
-                <div class="absolute inset-y-0 flex items-center pl-2">
-                  <svg
-                    class="w-4 h-4"
-                    aria-hidden="true"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
-                      clip-rule="evenodd"
-                    ></path>
-                  </svg>
                 </div>
-                <input
-                  class="w-full pl-8 pr-2 py-2 text-sm text-gray-700 placeholder-gray-600 bg-gray-500 rounded-md dark:placeholder-gray-500 dark:focus:shadow-outline-gray dark:focus:placeholder-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:placeholder-gray-500 focus:bg-white focus:border-purple-300 focus:outline-none focus:shadow-outline-purple form-input"
-                  type="text"
-                  placeholder="Search for Pasien"
-                  aria-label="Search"
-                />
               </div>
-              </div>
-            </div>
             </div>
 
-            <!-- With actions -->
-            <h4
+                <!-- With actions -->
+                <h4
               class="mb-4 text-lg font-semibold text-gray-600 dark:text-gray-300"
             >
               Table Master Pasien
@@ -381,9 +447,11 @@
                     >
                       <th class="px-4 py-3">No</th>
                       <th class="px-4 py-3">Nama</th>
-                      <th class="px-4 py-3">Jenis Kelamin</th>
-                      <th class="px-4 py-3">Alamat</th>
-                      <th class="px-4 py-3">Aksi</th>
+                      <th class="px-4 py-3 text-center">NIK</th>
+                      <th class="px-4 py-3 text-center">Jenis Kelamin</th>
+                      <th class="px-4 py-3 text-center">Tanggal Lahir</th>
+                      <th class="px-4 py-3 text-center">Alamat</th>
+                      <th class="px-4 py-3 text-center">Aksi</th>
                     </tr>
                   </thead>
                   <tbody
@@ -391,14 +459,17 @@
                   >
                   <?php include('db.php') ?>
                   <!--Ambil data-->
-                  <?php $data_pasien = mysqli_query($conn,"SELECT * FROM pasien LIMIT 10"); ?>
+                  <?php $data_pasien = mysqli_query($conn,"SELECT * FROM pasien"); ?>
                   <?php $length = mysqli_num_rows($data_pasien); ?>
                   <?php while ($tampil_data = mysqli_fetch_array($data_pasien)) {  
                     $no++;
                   ?>
+                  <input class="hidden"  id="id" type=" text" value="<?php echo $tampil_data['id']; ?>">
                     <tr class="text-gray-700 dark:text-gray-400">
-                      <td class="px-6 py-3"><?php echo $no; ?></td>
-                      <td class="px-4 py-3">
+                  <!--No-->
+                      <td class="px-6 py-3 text-center"><?php echo $no; ?></td>
+                      <!--Nama-->
+                      <td class="px-4 py-3 text-center">
                         <div class="flex items-center text-sm">
                           <!-- Avatar with inset shadow -->
                           <div
@@ -420,17 +491,28 @@
                           </div>
                         </div>
                       </td>
-                      <td class="px-4 py-3 text-sm">
+                      <!--NIK-->
+                      <td class="px-4 py-3 text-center">
+                        <?php echo $tampil_data['nik']; ?>
+                      </td>
+                      <!--Jenis Kelamin-->
+                      <td class="px-4 py-3 text-center">
                         <?php echo $tampil_data['jenis_kelamin']; ?>
                       </td>
-                      <td class="px-4 py-3 text-sm">
+                      <!--Tanggal Lahir-->
+                      <td class="px-4 py-3 text-center">
+                        <?php echo $tampil_data['tanggal_lahir']; ?>
+                      </td>
+                      <!--Alamat-->
+                      <td class="px-4 py-3 max-w-xs max-w-16">
                         <?php echo $tampil_data['alamat']; ?>
                       </td>
-                      <td class="px-4 py-3">
+                      <td class="px-4 py-3 text-center">
                         <div class="flex items-center space-x-4 text-sm">
                           <button
                             class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
                             aria-label="Edit"
+                            onclick="editPasien()"
                           >
                             <svg
                               class="w-5 h-5"
@@ -443,23 +525,10 @@
                               ></path>
                             </svg>
                           </button>
-                          <!-- Hapus Data Pasien -->
-                          <div id="alert" class="fixed flex flex-col justify-center top-100 left-170 right-140 m-auto w-auto h-auto bg-gray-900 px-5 py-3 flex items-center rounded-md border-1 border-gray-700 text-white text-center absolute mx-auto z-50 transition-all duration-500 ease-in-out"
-                                x-transition:enter="transform ease-out duration-300 transition origin-right -translate-x-full"
-                                x-transition:enter-start="opacity-0 translate-y-4 scale-95"
-                                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-                                x-transition:leave="transition ease-in duration-200"
-                                x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-                                x-transition:leave-end="opacity-0 translate-y-4 scale-95">
-                                <div class="flex items-center space-x-4 justify-center">
-                                  <button class="bg-transparent px-10 py-2 rounded-md border-1 border-gray-700">Tidak</button>
-                                  <button class="bg-purple-500 px-10 py-2 rounded-md">Ya</button>
-                                </div>
-                          </div>
                           <button
                             class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
                             aria-label="Delete"
-                            onclick="HapusPasien()"
+                            onclick="hapusPasien()"
                           >
                             <svg
                               class="w-5 h-5"
@@ -601,7 +670,7 @@
       x-transition:leave="transition ease-in duration-150"
       x-transition:leave-start="opacity-100"
       x-transition:leave-end="opacity-0"
-      class="fixed inset-0 z-30 flex items-end bg-black bg-opacity-50 sm:items-center sm:justify-center"
+      class="modal-close fixed inset-0 z-30 flex items-end bg-black bg-opacity-50 sm:items-center sm:justify-center"
     >
       <!-- Modal -->
       <div
@@ -641,7 +710,7 @@
           </button>
         </header>
         <!-- Modal body -->
-        <div class="mt-4 mb-6">
+        <div class="modal-close mt-4 mb-6">
           <!-- Modal form -->
           <div class="px-4 py-3 mb-8 bg-white rounded-lg dark:bg-gray-800">
             <!-- Modal title -->
@@ -702,6 +771,8 @@
                   id="tanggal-lahir"
                   class="tanggal-lahir w-full px-4 py-2 border border-gray-300 rounded-md  mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
                   type="date"
+                  min="1900-01-01"
+                  max="2025-01-01"
                   placeholder="********"
                 />
               </label>
@@ -720,7 +791,7 @@
         >
           <button
             @click="closeModal"
-            class="w-full px-5 py-3 text-sm font-medium leading-5 text-white text-gray-700 transition-colors duration-150 border border-gray-300 rounded-lg dark:text-gray-400 sm:px-4 sm:py-2 sm:w-auto active:bg-transparent hover:border-gray-500 focus:border-gray-500 active:text-gray-500 focus:outline-none focus:shadow-outline-gray"
+            class="close-modal w-full px-5 py-3 text-sm font-medium leading-5 text-white text-gray-700 transition-colors duration-150 border border-gray-300 rounded-lg dark:text-gray-400 sm:px-4 sm:py-2 sm:w-auto active:bg-transparent hover:border-gray-500 focus:border-gray-500 active:text-gray-500 focus:outline-none focus:shadow-outline-gray"
           >
             Cancel
           </button>
@@ -731,7 +802,7 @@
           >
             Accept
           </button>
-          <script src="assets/js/save-pasien.js"></script>
+          <script src="assets/js/CRUD.js"></script>
         </footer>
         </div>
       </div>
@@ -739,5 +810,6 @@
     <!-- End of modal backdrop -->
       <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
       <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+      
   </body>
 </html>
